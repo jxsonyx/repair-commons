@@ -75,3 +75,7 @@ class IntegrationContracts(unittest.TestCase):
 
     def test_findings_unknown(self):
         self.assertTupleEqual(findings(replay(events()), "f" * 64), ())
+
+    def test_findings_reject_bad_identifier(self):
+        with self.assertRaisesRegex(ValueError, "report"):
+            findings(replay(events()), "")
