@@ -1,0 +1,7 @@
+{
+  "schema": "repair-commons/attestation-v0",
+  "report": "4e73a522f77178b856bd481ab28ac85d37d4218c57371a5928ab14f983b68481",
+  "method": "fixture-only",
+  "observation": "fictional-reproduction-a",
+  "outcome": "inconclusive"
+}
