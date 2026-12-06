@@ -40,3 +40,13 @@ stellar contract build
 
 This is an experimental prototype, not deployed, audited, a recall authority, or
 a source of safety certification.
+
+For an offline demonstration of linked evidence and a normalized registry export:
+
+```sh
+python3 -m repaircommons bundle fixtures/demo
+python3 -m repaircommons replay fixtures/demo/events.jsonl
+```
+
+The export is fictional; the replay command does not fetch the Stellar ledger
+or authenticate its source. Do not use the demo as evidence about real products.
