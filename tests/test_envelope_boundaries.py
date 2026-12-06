@@ -52,3 +52,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_exact_byte_budget(self):
         at_limit = REPORT + b" " * (4096 - len(REPORT))
         self.assertEqual(commitment(at_limit), commitment(REPORT))
+
+    def test_reject_slug_with_bad_separator(self):
+        with self.assertRaisesRegex(ValueError, "model"):
+            canonical_report(edit(REPORT, model="series--variant"))
