@@ -96,3 +96,8 @@ class ReplayBoundaries(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not active"):
             apply(state, event("attest", 5, issuer="two", report=D, outcome="refuted", evidence=E))
         self.assertFalse(state.claims)
+
+    def test_reject_claim_before_report(self):
+        state = base()
+        with self.assertRaisesRegex(ValueError, "not active"):
+            apply(state, event("attest", 4, issuer="two", report=OTHER, outcome="refuted", evidence=E))
