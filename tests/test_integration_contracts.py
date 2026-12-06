@@ -79,3 +79,8 @@ class IntegrationContracts(unittest.TestCase):
     def test_findings_reject_bad_identifier(self):
         with self.assertRaisesRegex(ValueError, "report"):
             findings(replay(events()), "")
+
+    def test_timeline_event_order(self):
+        trace = timeline(events(), load_bundle(DEMO).report)
+        self.assertEqual([entry.kind for entry in trace], ["publish", "attest", "withdraw"])
+        self.assertEqual([entry.index for entry in trace], [2, 3, 4])
