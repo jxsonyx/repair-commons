@@ -27,3 +27,9 @@ class ProjectionFormats(unittest.TestCase):
     def test_withdraw_unknown(self):
         with self.assertRaisesRegex(ValueError, "unknown report"):
             apply(enrolled(), event("withdraw", 2, issuer="shop-a", report=A))
+
+    def test_withdraw_keeps_origin_ledger(self):
+        state = enrolled()
+        apply(state, event("publish", 2, issuer="shop-a", report=A))
+        apply(state, dict(event("withdraw", 0, issuer="shop-a", report=A), ledger=42))
+        self.assertEqual(state.reports[A].ledger, 20)
