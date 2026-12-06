@@ -89,3 +89,10 @@ class ReplayBoundaries(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "withdrawal not allowed"):
             apply(state, event("withdraw", 5, issuer="one", report=D))
         self.assertEqual(state.last, (20, 4))
+
+    def test_reject_claim_after_withdrawal(self):
+        state = base()
+        apply(state, event("withdraw", 4, issuer="one", report=D))
+        with self.assertRaisesRegex(ValueError, "not active"):
+            apply(state, event("attest", 5, issuer="two", report=D, outcome="refuted", evidence=E))
+        self.assertFalse(state.claims)
