@@ -89,3 +89,8 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_attestation_version(self):
         with self.assertRaisesRegex(ValueError, "unsupported"):
             canonical_attestation(edit(ATTEST, schema="repair-commons/attestation-v1"))
+
+    def test_attestation_duplicate_reference(self):
+        raw = ATTEST.replace(b'"report":', b'"report": "old", "report":')
+        with self.assertRaisesRegex(ValueError, "duplicate field"):
+            canonical_attestation(raw)
