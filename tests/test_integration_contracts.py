@@ -109,3 +109,7 @@ class IntegrationContracts(unittest.TestCase):
     def test_compat_missing_values(self):
         result = categorize({})
         self.assertEqual((result.category, result.disposition), ("other", "unknown"))
+
+    def test_compat_unknown_status(self):
+        result = categorize({"repair_status":"custom private details"})
+        self.assertEqual(result.disposition, "unknown")
