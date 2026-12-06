@@ -159,3 +159,8 @@ class IntegrationContracts(unittest.TestCase):
         result = run("search", CATALOG, "--model", "DEMO-LAPTOP-42")
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
+
+    def test_cli_missing_path_redaction(self):
+        result = run("--json-errors", "bundle", "/nonexistent/fixture-private-dir")
+        self.assertNotIn("fixture-private-dir", result.stderr)
+        self.assertEqual(json.loads(result.stderr)["code"], "missing-input")
