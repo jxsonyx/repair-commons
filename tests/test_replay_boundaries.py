@@ -131,3 +131,9 @@ class ReplayBoundaries(unittest.TestCase):
     def test_reject_line_beyond_budget(self):
         with self.assertRaisesRegex(ValueError, "exceeds limit"):
             list(read_events(io.BytesIO(b" " * 4097)))
+
+    def test_locate_second_bad_record(self):
+        stream = read_events(io.BytesIO(b'{"event":"ok"}\n{bad json}\n'))
+        self.assertEqual(next(stream), {"event": "ok"})
+        with self.assertRaisesRegex(ValueError, "line 2"):
+            next(stream)
