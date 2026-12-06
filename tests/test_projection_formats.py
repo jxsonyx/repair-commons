@@ -107,3 +107,8 @@ class ProjectionFormats(unittest.TestCase):
 
     def test_search_model_is_exact(self):
         self.assertEqual(search([F.read_bytes()], model="demo-laptop"), ())
+
+    def test_search_deterministic_order(self):
+        raw = F.read_bytes()
+        other = raw.replace(b"rev-1", b"rev-3")
+        self.assertEqual(search([raw, other]), search([other, raw]))
