@@ -64,3 +64,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_reject_too_long_slug(self):
         with self.assertRaisesRegex(ValueError, "symptom"):
             canonical_report(edit(REPORT, symptom="x" * 97))
+
+    def test_deny_null_procedure(self):
+        with self.assertRaisesRegex(ValueError, "procedure"):
+            canonical_report(edit(REPORT, procedure=None))
