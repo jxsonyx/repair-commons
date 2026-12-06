@@ -101,3 +101,7 @@ class IntegrationContracts(unittest.TestCase):
     def test_compat_fixed_not_verified(self):
         result = categorize({"product_category":"Laptop", "repair_status":"Fixed"})
         self.assertEqual(result.disposition, "reported-fixed")
+
+    def test_compat_disallow_partial_match(self):
+        result = categorize({"product_category":"Laptop accessory", "repair_status":"Fixed"})
+        self.assertEqual(result.category, "other")
