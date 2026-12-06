@@ -53,3 +53,8 @@ class ReplayBoundaries(unittest.TestCase):
         state = base()
         apply(state, dict(event("issuer", 0, issuer="four", active=True), ledger=99))
         self.assertEqual(state.last, (99, 0))
+
+    def test_reject_hidden_extension_on_enrollment(self):
+        invalid = event("issuer", 0, issuer="one", active=True, internal_id="x")
+        with self.assertRaisesRegex(ValueError, "invalid fields"):
+            apply(Projection(), invalid)
