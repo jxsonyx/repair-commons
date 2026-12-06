@@ -117,3 +117,7 @@ class IntegrationContracts(unittest.TestCase):
     def test_compat_scalar_input(self):
         with self.assertRaisesRegex(ValueError, "repair record"):
             categorize(["Laptop"])
+
+    def test_compat_unhashable_values(self):
+        result = categorize({"product_category":{"label":"Laptop"},"repair_status":[]})
+        self.assertEqual((result.category, result.disposition), ("other", "unknown"))
