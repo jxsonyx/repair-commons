@@ -181,3 +181,8 @@ class IntegrationContracts(unittest.TestCase):
         result = run("replay", DEMO / "events.jsonl")
         data = json.loads(result.stdout)
         self.assertEqual((data["withdrawn"], data["reports"], data["claims"]), (1, 1, 1))
+
+    def test_cli_stdout_machine_data(self):
+        result = run("--json-errors", "bundle", DEMO)
+        self.assertEqual(result.stderr, "")
+        self.assertEqual(json.loads(result.stdout)["report"], load_bundle(DEMO).report)
