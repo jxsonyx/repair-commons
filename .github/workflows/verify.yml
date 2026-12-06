@@ -1,0 +1,23 @@
+name: Verify prototype
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reference-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run standard-library tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify the public fixture
+        run: python3 repairctl.py verify fixtures/report.json "$(cat fixtures/report.sha256)"
+  soroban:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the contract
+        run: cargo test --workspace
+      - name: Build WASM
+        run: |
+          rustup target add wasm32v1-none
+          cargo build --release --target wasm32v1-none --package repair-commons-registry
