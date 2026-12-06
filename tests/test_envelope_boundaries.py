@@ -169,3 +169,7 @@ class EnvelopeBoundaries(unittest.TestCase):
         claim = "b" * 64
         with self.assertRaisesRegex(ValueError, "duplicate attestation"):
             manifest(VerifiedBundle(commitment(REPORT), (claim, claim)))
+
+    def test_manifest_reject_malformed(self):
+        with self.assertRaisesRegex(ValueError, "attestation"):
+            manifest(VerifiedBundle(commitment(REPORT), ("not-a-digest",)))
