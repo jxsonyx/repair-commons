@@ -53,3 +53,9 @@ class ProjectionFormats(unittest.TestCase):
     def test_issuer_flag_type(self):
         with self.assertRaisesRegex(ValueError, "boolean"):
             apply(Projection(), event("issuer", 0, issuer="shop-a", active="false"))
+
+    def test_cursor_absence(self):
+        data = event("issuer", 0, issuer="shop-a", active=True)
+        data.pop("ledger")
+        with self.assertRaisesRegex(ValueError, "position"):
+            apply(Projection(), data)
