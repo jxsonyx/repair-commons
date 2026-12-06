@@ -25,3 +25,9 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_reject_unsupported_report_version(self):
         with self.assertRaisesRegex(ValueError, "unsupported schema"):
             canonical_report(edit(REPORT, schema="repair-commons/report-v1"))
+
+    def test_reject_missing_procedure(self):
+        payload = json.loads(REPORT)
+        payload.pop("procedure")
+        with self.assertRaisesRegex(ValueError, "five v0 fields"):
+            canonical_report(json.dumps(payload).encode())
