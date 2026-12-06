@@ -98,3 +98,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_attestation_empty_digest(self):
         with self.assertRaisesRegex(ValueError, "report"):
             canonical_attestation(edit(ATTEST, report="0" * 64))
+
+    def test_attestation_uppercase_digest(self):
+        with self.assertRaisesRegex(ValueError, "report"):
+            canonical_attestation(edit(ATTEST, report="A" * 64))
