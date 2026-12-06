@@ -87,3 +87,7 @@ class ProjectionFormats(unittest.TestCase):
 
     def test_read_final_unterminated_line(self):
         self.assertEqual(list(read_events(io.BytesIO(b'{"source":"fixture"}'))), [{"source": "fixture"}])
+
+    def test_read_crlf_events(self):
+        self.assertEqual(list(read_events(io.BytesIO(b'{"sequence":1}\r\n{"sequence":2}\r\n'))),
+                         [{"sequence": 1}, {"sequence": 2}])
