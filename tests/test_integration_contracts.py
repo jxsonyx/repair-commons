@@ -38,3 +38,8 @@ class IntegrationContracts(unittest.TestCase):
         summary = reconcile(replay(events()), bundle)
         self.assertTrue(summary.published)
         self.assertEqual(summary.anchored, bundle.attestations)
+
+    def test_reconcile_withdrawn(self):
+        summary = reconcile(replay(events()), load_bundle(DEMO))
+        self.assertTrue(summary.withdrawn)
+        self.assertFalse(summary.unavailable)
