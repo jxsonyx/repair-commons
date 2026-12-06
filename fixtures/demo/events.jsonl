@@ -1,0 +1,5 @@
+{"kind": "issuer", "issuer": "fixture-shop-a", "active": true, "ledger": 100, "index": 0}
+{"kind": "issuer", "issuer": "fixture-shop-b", "active": true, "ledger": 100, "index": 1}
+{"kind": "publish", "issuer": "fixture-shop-a", "report": "4e73a522f77178b856bd481ab28ac85d37d4218c57371a5928ab14f983b68481", "ledger": 100, "index": 2}
+{"kind": "attest", "issuer": "fixture-shop-b", "report": "4e73a522f77178b856bd481ab28ac85d37d4218c57371a5928ab14f983b68481", "outcome": "inconclusive", "evidence": "53864363a7bb557756eb77fc9a4d2e285b7c19f8a8981a8c5ed735270a409467", "ledger": 100, "index": 3}
+{"kind": "withdraw", "issuer": "fixture-shop-a", "report": "4e73a522f77178b856bd481ab28ac85d37d4218c57371a5928ab14f983b68481", "ledger": 100, "index": 4}
