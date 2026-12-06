@@ -97,3 +97,7 @@ class IntegrationContracts(unittest.TestCase):
 
     def test_timeline_unrelated_report(self):
         self.assertEqual(timeline(events(), "f" * 64), ())
+
+    def test_compat_fixed_not_verified(self):
+        result = categorize({"product_category":"Laptop", "repair_status":"Fixed"})
+        self.assertEqual(result.disposition, "reported-fixed")
