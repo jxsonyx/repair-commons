@@ -34,3 +34,9 @@ class EnvelopeBoundaries(unittest.TestCase):
 
     def test_preserve_revision(self):
         self.assertEqual(json.loads(canonical_report(REPORT))["revision"], "rev-1")
+
+    def test_canonical_delimiters(self):
+        clean = canonical_report(REPORT)
+        self.assertNotIn(b" ", clean)
+        self.assertNotIn(b"\n", clean)
+        self.assertEqual(clean, canonical_report(clean))
