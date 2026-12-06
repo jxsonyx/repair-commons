@@ -88,3 +88,9 @@ class IntegrationContracts(unittest.TestCase):
     def test_timeline_optional_outcomes(self):
         trace = timeline(events(), load_bundle(DEMO).report)
         self.assertEqual([entry.outcome for entry in trace], [None, "inconclusive", None])
+
+    def test_timeline_reject_corrupt_export(self):
+        source = events()
+        source[0], source[1] = source[1], source[0]
+        with self.assertRaisesRegex(ValueError, "did not advance"):
+            timeline(source, load_bundle(DEMO).report)
