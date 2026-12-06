@@ -67,3 +67,8 @@ class IntegrationContracts(unittest.TestCase):
         self.assertEqual(rows[0].issuer, "fixture-shop-b")
         self.assertEqual(rows[0].evidence, bundle.attestations[0])
         self.assertEqual(rows[0].outcome, "inconclusive")
+
+    def test_findings_deactivated(self):
+        source = events()
+        source.append(dict(source[1], active=False, index=5))
+        self.assertFalse(findings(replay(source), load_bundle(DEMO).report)[0].issuer_active)
