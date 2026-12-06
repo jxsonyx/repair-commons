@@ -164,3 +164,8 @@ class EnvelopeBoundaries(unittest.TestCase):
         result = json.loads(manifest(verify_bundle(REPORT, [])))
         self.assertEqual(result["attestations"], [])
         self.assertEqual(result["schema"], "repair-commons/bundle-v0")
+
+    def test_manifest_reject_duplicate(self):
+        claim = "b" * 64
+        with self.assertRaisesRegex(ValueError, "duplicate attestation"):
+            manifest(VerifiedBundle(commitment(REPORT), (claim, claim)))
