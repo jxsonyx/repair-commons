@@ -63,3 +63,7 @@ class ProjectionFormats(unittest.TestCase):
     def test_cursor_negative(self):
         with self.assertRaisesRegex(ValueError, "position"):
             apply(Projection(), event("issuer", -1, issuer="shop-a", active=True))
+
+    def test_cursor_max_ledger(self):
+        data = dict(event("issuer", 0, issuer="shop-a", active=True), ledger=2**32 - 1)
+        self.assertEqual(replay([data]).last, (2**32 - 1, 0))
