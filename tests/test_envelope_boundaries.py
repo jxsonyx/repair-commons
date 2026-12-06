@@ -159,3 +159,8 @@ class EnvelopeBoundaries(unittest.TestCase):
             with patch("repaircommons.intake.MAX_ATTESTATIONS", 1):
                 with self.assertRaisesRegex(ValueError, "too many"):
                     load_bundle(root)
+
+    def test_manifest_empty_claims(self):
+        result = json.loads(manifest(verify_bundle(REPORT, [])))
+        self.assertEqual(result["attestations"], [])
+        self.assertEqual(result["schema"], "repair-commons/bundle-v0")
