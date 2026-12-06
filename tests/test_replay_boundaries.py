@@ -48,3 +48,8 @@ class ReplayBoundaries(unittest.TestCase):
     def test_reject_indices_beyond_uint32(self):
         with self.assertRaisesRegex(ValueError, "ledger position"):
             apply(Projection(), event("issuer", 1 << 32, issuer="one", active=True))
+
+    def test_accept_ledger_gaps(self):
+        state = base()
+        apply(state, dict(event("issuer", 0, issuer="four", active=True), ledger=99))
+        self.assertEqual(state.last, (99, 0))
