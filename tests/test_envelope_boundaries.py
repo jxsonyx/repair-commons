@@ -130,3 +130,9 @@ class EnvelopeBoundaries(unittest.TestCase):
             (root / "report.json").write_bytes(REPORT)
             (root / "unrelated.txt").write_text("do not process")
             self.assertEqual(load_bundle(root), verify_bundle(REPORT, []))
+
+    def test_bundle_missing_report(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "attestation-one.json").write_bytes(ATTEST)
+            with self.assertRaisesRegex(ValueError, "regular report"):
+                load_bundle(folder)
