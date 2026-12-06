@@ -73,3 +73,7 @@ class EnvelopeBoundaries(unittest.TestCase):
         fields = dict(reversed(list(json.loads(ATTEST).items())))
         other = json.dumps(fields, indent=4).encode()
         self.assertEqual(attestation_commitment(ATTEST), attestation_commitment(other))
+
+    def test_attestation_outcome_in_digest(self):
+        changed = edit(ATTEST, outcome="reproduced")
+        self.assertNotEqual(attestation_commitment(ATTEST), attestation_commitment(changed))
