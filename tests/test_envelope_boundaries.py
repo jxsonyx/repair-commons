@@ -77,3 +77,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_attestation_outcome_in_digest(self):
         changed = edit(ATTEST, outcome="reproduced")
         self.assertNotEqual(attestation_commitment(ATTEST), attestation_commitment(changed))
+
+    def test_attestation_method_in_digest(self):
+        changed = edit(ATTEST, method="alternate-procedure")
+        self.assertNotEqual(attestation_commitment(ATTEST), attestation_commitment(changed))
