@@ -106,3 +106,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_attestation_object_outcome(self):
         with self.assertRaisesRegex(ValueError, "outcome"):
             canonical_attestation(edit(ATTEST, outcome={"type": "refuted"}))
+
+    def test_attestation_max_input(self):
+        with self.assertRaisesRegex(ValueError, "byte limit"):
+            canonical_attestation(ATTEST + b" " * 4096)
