@@ -44,3 +44,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_report_utf8_errors(self):
         with self.assertRaises(UnicodeDecodeError):
             canonical_report(REPORT.replace(b"rev-1", b"\xff"))
+
+    def test_reject_report_array(self):
+        with self.assertRaises(ValueError):
+            canonical_report(b"[" + REPORT + b"]")
