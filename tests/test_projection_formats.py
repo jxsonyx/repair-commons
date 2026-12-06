@@ -1,0 +1,29 @@
+import io
+import unittest
+from unittest.mock import patch
+
+from repaircommons.diff import compare
+from repaircommons.bundle import VerifiedBundle
+from repaircommons.export import read_events
+from repaircommons.projection import Projection, apply, replay
+from repaircommons.search import search
+from pathlib import Path
+
+F = Path(__file__).resolve().parents[1] / "fixtures" / "demo" / "report.json"
+A, B, C = "a" * 64, "b" * 64, "c" * 64
+
+
+def event(kind, index, **fields):
+    return dict(kind=kind, ledger=20, index=index, **fields)
+
+
+def enrolled():
+    return replay([event("issuer", 0, issuer="shop-a", active=True),
+                   event("issuer", 1, issuer="shop-b", active=True)])
+
+
+class ProjectionFormats(unittest.TestCase):
+
+    def test_withdraw_unknown(self):
+        with self.assertRaisesRegex(ValueError, "unknown report"):
+            apply(enrolled(), event("withdraw", 2, issuer="shop-a", report=A))
