@@ -56,3 +56,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_reject_slug_with_bad_separator(self):
         with self.assertRaisesRegex(ValueError, "model"):
             canonical_report(edit(REPORT, model="series--variant"))
+
+    def test_allow_maximum_slug_length(self):
+        maximum = "model" + "x" * 91
+        self.assertEqual(json.loads(canonical_report(edit(REPORT, model=maximum)))["model"], maximum)
