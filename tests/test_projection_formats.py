@@ -67,3 +67,8 @@ class ProjectionFormats(unittest.TestCase):
     def test_cursor_max_ledger(self):
         data = dict(event("issuer", 0, issuer="shop-a", active=True), ledger=2**32 - 1)
         self.assertEqual(replay([data]).last, (2**32 - 1, 0))
+
+    def test_cursor_duplicate_same_ledger(self):
+        state = enrolled()
+        with self.assertRaisesRegex(ValueError, "did not advance"):
+            apply(state, event("publish", 1, issuer="shop-a", report=A))
