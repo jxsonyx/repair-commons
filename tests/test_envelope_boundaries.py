@@ -114,3 +114,8 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_attestation_invalid_method(self):
         with self.assertRaisesRegex(ValueError, "method"):
             canonical_attestation(edit(ATTEST, method="DO NOT USE"))
+
+    def test_bundle_report_only(self):
+        bundle = verify_bundle(REPORT, [])
+        self.assertEqual(bundle.report, commitment(REPORT))
+        self.assertTupleEqual(bundle.attestations, ())
