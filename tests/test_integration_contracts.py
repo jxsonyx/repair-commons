@@ -145,3 +145,7 @@ class IntegrationContracts(unittest.TestCase):
             (Path(folder) / "report-invalid.json").write_bytes(b"[]")
             with self.assertRaises(ValueError):
                 search_catalog(folder)
+
+    def test_catalog_ands_filters(self):
+        result = search_catalog(CATALOG, revision="rev-1", symptom="no-external-display")
+        self.assertTupleEqual(result, ())
