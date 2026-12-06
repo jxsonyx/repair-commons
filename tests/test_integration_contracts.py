@@ -55,3 +55,8 @@ class IntegrationContracts(unittest.TestCase):
         new_proof = "f" * 64
         summary = reconcile(replay(events()), VerifiedBundle(bundle.report, (*bundle.attestations, new_proof)))
         self.assertEqual(summary.unanchored, (new_proof,))
+
+    def test_reconcile_unknown_publication(self):
+        summary = reconcile(replay(events()), VerifiedBundle("e" * 64, ()))
+        self.assertFalse(summary.published)
+        self.assertFalse(summary.withdrawn)
