@@ -82,3 +82,10 @@ class ReplayBoundaries(unittest.TestCase):
         apply(state, event("issuer", 4, issuer="one", active=False))
         apply(state, event("withdraw", 5, issuer="one", report=D))
         self.assertTrue(state.reports[D].withdrawn)
+
+    def test_reject_repeated_withdrawal(self):
+        state = base()
+        apply(state, event("withdraw", 4, issuer="one", report=D))
+        with self.assertRaisesRegex(ValueError, "withdrawal not allowed"):
+            apply(state, event("withdraw", 5, issuer="one", report=D))
+        self.assertEqual(state.last, (20, 4))
