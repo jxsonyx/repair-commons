@@ -50,3 +50,11 @@ python3 -m repaircommons replay fixtures/demo/events.jsonl
 
 The export is fictional; the replay command does not fetch the Stellar ledger
 or authenticate its source. Do not use the demo as evidence about real products.
+
+Search a local catalog with explicit filters:
+```sh
+python3 -m repaircommons search fixtures/catalog --model demo-laptop-42 --revision rev-2
+```
+
+For scripts, place `--json-errors` before the subcommand to receive a stable
+error object on stderr.
