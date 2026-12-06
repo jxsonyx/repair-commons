@@ -94,3 +94,6 @@ class IntegrationContracts(unittest.TestCase):
         source[0], source[1] = source[1], source[0]
         with self.assertRaisesRegex(ValueError, "did not advance"):
             timeline(source, load_bundle(DEMO).report)
+
+    def test_timeline_unrelated_report(self):
+        self.assertEqual(timeline(events(), "f" * 64), ())
