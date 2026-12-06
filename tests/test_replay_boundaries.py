@@ -116,3 +116,7 @@ class ReplayBoundaries(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate claim"):
             apply(state, event("attest", 5, issuer="two", report=D, outcome="reproduced", evidence=OTHER))
         self.assertEqual(state.claims[(D, "two")], ("refuted", E))
+
+    def test_audit_unknown_report(self):
+        self.assertIsNone(report_audit(base(), OTHER))
+        self.assertEqual(report_audit(base(), D).reproduced, 0)
