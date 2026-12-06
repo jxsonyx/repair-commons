@@ -94,3 +94,7 @@ class EnvelopeBoundaries(unittest.TestCase):
         raw = ATTEST.replace(b'"report":', b'"report": "old", "report":')
         with self.assertRaisesRegex(ValueError, "duplicate field"):
             canonical_attestation(raw)
+
+    def test_attestation_empty_digest(self):
+        with self.assertRaisesRegex(ValueError, "report"):
+            canonical_attestation(edit(ATTEST, report="0" * 64))
