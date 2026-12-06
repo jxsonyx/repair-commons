@@ -81,3 +81,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_attestation_method_in_digest(self):
         changed = edit(ATTEST, method="alternate-procedure")
         self.assertNotEqual(attestation_commitment(ATTEST), attestation_commitment(changed))
+
+    def test_attestation_unexpected_metadata(self):
+        with self.assertRaisesRegex(ValueError, "attestation fields"):
+            canonical_attestation(edit(ATTEST, customer="fixture-not-allowed"))
