@@ -154,3 +154,8 @@ class IntegrationContracts(unittest.TestCase):
         result = run("search", CATALOG, "--revision", "does-not-exist")
         self.assertEqual(result.returncode, 0)
         self.assertEqual(json.loads(result.stdout), [])
+
+    def test_catalog_bad_filter_is_failure(self):
+        result = run("search", CATALOG, "--model", "DEMO-LAPTOP-42")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
