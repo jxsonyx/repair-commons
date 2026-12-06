@@ -113,3 +113,7 @@ class IntegrationContracts(unittest.TestCase):
     def test_compat_unknown_status(self):
         result = categorize({"repair_status":"custom private details"})
         self.assertEqual(result.disposition, "unknown")
+
+    def test_compat_scalar_input(self):
+        with self.assertRaisesRegex(ValueError, "repair record"):
+            categorize(["Laptop"])
