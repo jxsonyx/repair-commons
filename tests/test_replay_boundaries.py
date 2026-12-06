@@ -40,3 +40,7 @@ class ReplayBoundaries(unittest.TestCase):
     def test_reject_nonobject_event(self):
         with self.assertRaisesRegex(ValueError, "object"):
             apply(Projection(), "issuer")
+
+    def test_reject_unknown_event(self):
+        with self.assertRaisesRegex(ValueError, "unknown event"):
+            apply(Projection(), event("rewrite-history", 0))
