@@ -120,3 +120,8 @@ class ProjectionFormats(unittest.TestCase):
     def test_diff_empty_transitions(self):
         delta = compare(VerifiedBundle(A, ()), VerifiedBundle(A, (B,)))
         self.assertEqual((delta.removed, delta.retained, delta.added), ((), (), (B,)))
+
+    def test_diff_unchanged(self):
+        bundle = VerifiedBundle(A, (B,))
+        delta = compare(bundle, bundle)
+        self.assertEqual((delta.removed, delta.retained, delta.added), ((), (B,), ()))
