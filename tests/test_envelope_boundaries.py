@@ -85,3 +85,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_attestation_unexpected_metadata(self):
         with self.assertRaisesRegex(ValueError, "attestation fields"):
             canonical_attestation(edit(ATTEST, customer="fixture-not-allowed"))
+
+    def test_attestation_version(self):
+        with self.assertRaisesRegex(ValueError, "unsupported"):
+            canonical_attestation(edit(ATTEST, schema="repair-commons/attestation-v1"))
