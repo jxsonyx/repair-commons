@@ -149,3 +149,13 @@ class EnvelopeBoundaries(unittest.TestCase):
             Path(folder, "attestation-one.json").mkdir()
             with self.assertRaisesRegex(ValueError, "regular files"):
                 load_bundle(folder)
+
+    def test_bundle_limit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "report.json").write_bytes(REPORT)
+            (root / "attestation-a.json").touch()
+            (root / "attestation-b.json").touch()
+            with patch("repaircommons.intake.MAX_ATTESTATIONS", 1):
+                with self.assertRaisesRegex(ValueError, "too many"):
+                    load_bundle(root)
