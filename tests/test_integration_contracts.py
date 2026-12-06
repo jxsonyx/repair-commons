@@ -84,3 +84,7 @@ class IntegrationContracts(unittest.TestCase):
         trace = timeline(events(), load_bundle(DEMO).report)
         self.assertEqual([entry.kind for entry in trace], ["publish", "attest", "withdraw"])
         self.assertEqual([entry.index for entry in trace], [2, 3, 4])
+
+    def test_timeline_optional_outcomes(self):
+        trace = timeline(events(), load_bundle(DEMO).report)
+        self.assertEqual([entry.outcome for entry in trace], [None, "inconclusive", None])
