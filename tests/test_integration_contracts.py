@@ -60,3 +60,10 @@ class IntegrationContracts(unittest.TestCase):
         summary = reconcile(replay(events()), VerifiedBundle("e" * 64, ()))
         self.assertFalse(summary.published)
         self.assertFalse(summary.withdrawn)
+
+    def test_findings_witness_and_hash(self):
+        bundle = load_bundle(DEMO)
+        rows = findings(replay(events()), bundle.report)
+        self.assertEqual(rows[0].issuer, "fixture-shop-b")
+        self.assertEqual(rows[0].evidence, bundle.attestations[0])
+        self.assertEqual(rows[0].outcome, "inconclusive")
