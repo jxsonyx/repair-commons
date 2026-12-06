@@ -72,3 +72,6 @@ class IntegrationContracts(unittest.TestCase):
         source = events()
         source.append(dict(source[1], active=False, index=5))
         self.assertFalse(findings(replay(source), load_bundle(DEMO).report)[0].issuer_active)
+
+    def test_findings_unknown(self):
+        self.assertTupleEqual(findings(replay(events()), "f" * 64), ())
