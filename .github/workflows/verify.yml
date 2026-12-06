@@ -11,6 +11,12 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Verify the public fixture
         run: python3 repairctl.py verify fixtures/report.json "$(cat fixtures/report.sha256)"
+      - name: Check the linked-evidence demo
+        run: python3 -m repaircommons bundle fixtures/demo
+      - name: Replay the fictional registry export
+        run: python3 -m repaircommons replay fixtures/demo/events.jsonl
+      - name: Query the exact-model catalog
+        run: python3 -m repaircommons search fixtures/catalog --model demo-laptop-42 --revision rev-2
   soroban:
     runs-on: ubuntu-latest
     steps:
