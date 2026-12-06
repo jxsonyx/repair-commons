@@ -1,0 +1,40 @@
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from repaircommons.bundle import VerifiedBundle
+from repaircommons.catalog import read_catalog, search_catalog
+from repaircommons.compat import categorize
+from repaircommons.export import read_events
+from repaircommons.findings import findings
+from repaircommons.history import timeline
+from repaircommons.intake import load_bundle
+from repaircommons.problems import classify
+from repaircommons.projection import replay
+from repaircommons.verification import reconcile
+
+FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
+DEMO = FIXTURES / "demo"
+CATALOG = FIXTURES / "catalog"
+
+
+def events():
+    return list(read_events(io.BytesIO((DEMO / "events.jsonl").read_bytes())))
+
+
+def run(*args):
+    return subprocess.run([sys.executable, "-m", "repaircommons", *map(str, args)],
+                          text=True, capture_output=True)
+
+
+class IntegrationContracts(unittest.TestCase):
+
+    def test_reconcile_anchored(self):
+        bundle = load_bundle(DEMO)
+        summary = reconcile(replay(events()), bundle)
+        self.assertTrue(summary.published)
+        self.assertEqual(summary.anchored, bundle.attestations)
