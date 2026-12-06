@@ -70,3 +70,9 @@ class ReplayBoundaries(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate report"):
             apply(state, event("publish", 4, issuer="two", report=D))
         self.assertEqual(state.reports[D].publisher, "one")
+
+    def test_reject_third_party_withdrawal(self):
+        state = base()
+        with self.assertRaisesRegex(ValueError, "withdrawal not allowed"):
+            apply(state, event("withdraw", 4, issuer="two", report=D))
+        self.assertFalse(state.reports[D].withdrawn)
