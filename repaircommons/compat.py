@@ -17,6 +17,9 @@ _DISPOSITION = {"Fixed": "reported-fixed", "Repairable": "reported-repairable",
 
 def categorize(row):
     """Classify exact known labels without treating source reports as verification."""
-    category = _CATEGORY.get(row.get("product_category"), "other")
-    status = _DISPOSITION.get(row.get("repair_status"), "unknown")
+    if not isinstance(row, dict):
+        raise ValueError("expected a repair record object")
+    raw_category, raw_status = row.get("product_category"), row.get("repair_status")
+    category = _CATEGORY.get(raw_category, "other") if isinstance(raw_category, str) else "other"
+    status = _DISPOSITION.get(raw_status, "unknown") if isinstance(raw_status, str) else "unknown"
     return RepairSummary(slug(category), slug(status))
