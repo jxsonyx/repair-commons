@@ -44,3 +44,7 @@ class ReplayBoundaries(unittest.TestCase):
     def test_reject_unknown_event(self):
         with self.assertRaisesRegex(ValueError, "unknown event"):
             apply(Projection(), event("rewrite-history", 0))
+
+    def test_reject_indices_beyond_uint32(self):
+        with self.assertRaisesRegex(ValueError, "ledger position"):
+            apply(Projection(), event("issuer", 1 << 32, issuer="one", active=True))
