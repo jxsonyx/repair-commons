@@ -100,3 +100,7 @@ class ProjectionFormats(unittest.TestCase):
     def test_read_nested_duplicate(self):
         with self.assertRaisesRegex(ValueError, "invalid JSON"):
             list(read_events(io.BytesIO(b'{"meta":{"type":1,"type":2}}\n')))
+
+    def test_search_unfiltered_default(self):
+        raw = F.read_bytes()
+        self.assertEqual(len(search([raw, raw])), 1)
