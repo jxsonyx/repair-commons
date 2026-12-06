@@ -119,3 +119,7 @@ class EnvelopeBoundaries(unittest.TestCase):
         bundle = verify_bundle(REPORT, [])
         self.assertEqual(bundle.report, commitment(REPORT))
         self.assertTupleEqual(bundle.attestations, ())
+
+    def test_bundle_order_free(self):
+        other = edit(ATTEST, observation="fictional-observation-b")
+        self.assertEqual(verify_bundle(REPORT, [ATTEST, other]), verify_bundle(REPORT, [other, ATTEST]))
