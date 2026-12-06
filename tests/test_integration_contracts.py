@@ -186,3 +186,8 @@ class IntegrationContracts(unittest.TestCase):
         result = run("--json-errors", "bundle", DEMO)
         self.assertEqual(result.stderr, "")
         self.assertEqual(json.loads(result.stdout)["report"], load_bundle(DEMO).report)
+
+    def test_cli_requires_subcommand(self):
+        result = run()
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("required", result.stderr)
