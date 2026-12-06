@@ -5,6 +5,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+from .catalog import search_catalog
 from .export import summarize
 from .intake import load_bundle
 from .problems import classify
@@ -18,10 +19,17 @@ def main(argv=None):
     bundle.add_argument("directory")
     replay = actions.add_parser("replay", help="summarize a verified registry export")
     replay.add_argument("input", type=Path)
+    search = actions.add_parser("search", help="search a local fixture catalog")
+    search.add_argument("input", type=Path)
+    for field in ("model", "revision", "symptom"):
+        search.add_argument("--" + field)
     args = parser.parse_args(argv)
     try:
         if args.action == "bundle":
             result = asdict(load_bundle(args.directory))
+        elif args.action == "search":
+            result = [asdict(row) for row in search_catalog(
+                args.input, model=args.model, revision=args.revision, symptom=args.symptom)]
         else:
             with args.input.open("rb") as stream:
                 result = summarize(stream)
