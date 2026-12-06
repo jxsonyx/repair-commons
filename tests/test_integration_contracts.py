@@ -176,3 +176,8 @@ class IntegrationContracts(unittest.TestCase):
             event_file.write_bytes(b"not-json")
             result = run("--json-errors", "replay", event_file)
             self.assertEqual(json.loads(result.stderr)["code"], "invalid-input")
+
+    def test_cli_replay_withdrawn_counter(self):
+        result = run("replay", DEMO / "events.jsonl")
+        data = json.loads(result.stdout)
+        self.assertEqual((data["withdrawn"], data["reports"], data["claims"]), (1, 1, 1))
