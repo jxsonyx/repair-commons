@@ -139,3 +139,9 @@ class IntegrationContracts(unittest.TestCase):
     def test_catalog_dir_required(self):
         with self.assertRaisesRegex(ValueError, "catalog directory"):
             read_catalog(DEMO / "report.json")
+
+    def test_catalog_bad_record_fails(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "report-invalid.json").write_bytes(b"[]")
+            with self.assertRaises(ValueError):
+                search_catalog(folder)
