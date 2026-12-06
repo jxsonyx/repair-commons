@@ -149,3 +149,8 @@ class IntegrationContracts(unittest.TestCase):
     def test_catalog_ands_filters(self):
         result = search_catalog(CATALOG, revision="rev-1", symptom="no-external-display")
         self.assertTupleEqual(result, ())
+
+    def test_catalog_empty_is_success(self):
+        result = run("search", CATALOG, "--revision", "does-not-exist")
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(json.loads(result.stdout), [])
