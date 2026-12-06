@@ -96,3 +96,7 @@ class ProjectionFormats(unittest.TestCase):
         with patch("repaircommons.export.MAX_LINES", 1):
             with self.assertRaisesRegex(ValueError, "line 2"):
                 list(read_events(io.BytesIO(b'{}\n{}\n')))
+
+    def test_read_nested_duplicate(self):
+        with self.assertRaisesRegex(ValueError, "invalid JSON"):
+            list(read_events(io.BytesIO(b'{"meta":{"type":1,"type":2}}\n')))
