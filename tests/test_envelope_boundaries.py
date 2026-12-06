@@ -1,0 +1,27 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from repairctl import canonical_report, commitment
+from repaircommons.attestations import canonical_attestation, attestation_commitment
+from repaircommons.bundle import verify_bundle
+from repaircommons.intake import load_bundle
+from repaircommons.manifest import manifest
+from repaircommons.bundle import VerifiedBundle
+
+ROOT = Path(__file__).resolve().parents[1] / "fixtures" / "demo"
+REPORT = (ROOT / "report.json").read_bytes()
+ATTEST = (ROOT / "attestation-demo.json").read_bytes()
+
+
+def edit(raw, **fields):
+    return json.dumps(dict(json.loads(raw), **fields)).encode()
+
+
+class EnvelopeBoundaries(unittest.TestCase):
+
+    def test_reject_unsupported_report_version(self):
+        with self.assertRaisesRegex(ValueError, "unsupported schema"):
+            canonical_report(edit(REPORT, schema="repair-commons/report-v1"))
