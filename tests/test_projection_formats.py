@@ -104,3 +104,6 @@ class ProjectionFormats(unittest.TestCase):
     def test_search_unfiltered_default(self):
         raw = F.read_bytes()
         self.assertEqual(len(search([raw, raw])), 1)
+
+    def test_search_model_is_exact(self):
+        self.assertEqual(search([F.read_bytes()], model="demo-laptop"), ())
