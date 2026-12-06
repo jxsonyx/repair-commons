@@ -1,0 +1,32 @@
+import io
+import unittest
+
+from repaircommons.audit import report_audit
+from repaircommons.export import read_events, summarize
+from repaircommons.projection import Projection, apply, replay
+
+D = "a" * 64
+E = "b" * 64
+OTHER = "c" * 64
+
+
+def event(kind, index, **fields):
+    return dict(kind=kind, ledger=20, index=index, **fields)
+
+
+def base():
+    return replay([
+        event("issuer", 0, issuer="one", active=True),
+        event("issuer", 1, issuer="two", active=True),
+        event("issuer", 2, issuer="three", active=True),
+        event("publish", 3, issuer="one", report=D),
+    ])
+
+
+class ReplayBoundaries(unittest.TestCase):
+
+    def test_reject_cursor_regression(self):
+        state = base()
+        with self.assertRaisesRegex(ValueError, "did not advance"):
+            apply(state, event("issuer", 1, issuer="four", active=True))
+        self.assertNotIn("four", state.issuers)
