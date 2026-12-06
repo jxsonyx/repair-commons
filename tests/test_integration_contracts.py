@@ -164,3 +164,8 @@ class IntegrationContracts(unittest.TestCase):
         result = run("--json-errors", "bundle", "/nonexistent/fixture-private-dir")
         self.assertNotIn("fixture-private-dir", result.stderr)
         self.assertEqual(json.loads(result.stderr)["code"], "missing-input")
+
+    def test_cli_permission_code(self):
+        safe = classify(PermissionError("fixture-private-dir"))
+        self.assertEqual(json.loads(safe.json())["code"], "unreadable-input")
+        self.assertNotIn("fixture-private-dir", safe.json())
