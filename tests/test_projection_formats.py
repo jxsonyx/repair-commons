@@ -84,3 +84,6 @@ class ProjectionFormats(unittest.TestCase):
         apply(state, event("attest", 4, issuer="shop-b", report=A, evidence=C, outcome="refuted"))
         apply(state, event("attest", 5, issuer="shop-b", report=B, evidence=C, outcome="inconclusive"))
         self.assertEqual(len(state.claims), 2)
+
+    def test_read_final_unterminated_line(self):
+        self.assertEqual(list(read_events(io.BytesIO(b'{"source":"fixture"}'))), [{"source": "fixture"}])
