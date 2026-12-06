@@ -49,3 +49,7 @@ class ProjectionFormats(unittest.TestCase):
         apply(state, event("issuer", 3, issuer="shop-b", active=False))
         with self.assertRaisesRegex(ValueError, "not enrolled"):
             apply(state, event("attest", 4, issuer="shop-b", report=A, evidence=B, outcome="refuted"))
+
+    def test_issuer_flag_type(self):
+        with self.assertRaisesRegex(ValueError, "boolean"):
+            apply(Projection(), event("issuer", 0, issuer="shop-a", active="false"))
