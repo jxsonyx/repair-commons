@@ -105,3 +105,7 @@ class IntegrationContracts(unittest.TestCase):
     def test_compat_disallow_partial_match(self):
         result = categorize({"product_category":"Laptop accessory", "repair_status":"Fixed"})
         self.assertEqual(result.category, "other")
+
+    def test_compat_missing_values(self):
+        result = categorize({})
+        self.assertEqual((result.category, result.disposition), ("other", "unknown"))
