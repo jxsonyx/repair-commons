@@ -128,3 +128,10 @@ class IntegrationContracts(unittest.TestCase):
             other.mkdir()
             (other / "report-private.json").write_bytes(b"invalid")
             self.assertTupleEqual(read_catalog(folder), ())
+
+    def test_catalog_order(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "report-z.json").write_bytes(b"2")
+            (root / "report-a.json").write_bytes(b"1")
+            self.assertEqual(read_catalog(root), (b"1", b"2"))
