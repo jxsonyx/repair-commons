@@ -60,3 +60,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_allow_maximum_slug_length(self):
         maximum = "model" + "x" * 91
         self.assertEqual(json.loads(canonical_report(edit(REPORT, model=maximum)))["model"], maximum)
+
+    def test_reject_too_long_slug(self):
+        with self.assertRaisesRegex(ValueError, "symptom"):
+            canonical_report(edit(REPORT, symptom="x" * 97))
