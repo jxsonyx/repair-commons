@@ -121,3 +121,10 @@ class IntegrationContracts(unittest.TestCase):
     def test_compat_unhashable_values(self):
         result = categorize({"product_category":{"label":"Laptop"},"repair_status":[]})
         self.assertEqual((result.category, result.disposition), ("other", "unknown"))
+
+    def test_catalog_shallow(self):
+        with tempfile.TemporaryDirectory() as folder:
+            other = Path(folder, "unrelated")
+            other.mkdir()
+            (other / "report-private.json").write_bytes(b"invalid")
+            self.assertTupleEqual(read_catalog(folder), ())
