@@ -68,3 +68,8 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_deny_null_procedure(self):
         with self.assertRaisesRegex(ValueError, "procedure"):
             canonical_report(edit(REPORT, procedure=None))
+
+    def test_attestation_stable_order(self):
+        fields = dict(reversed(list(json.loads(ATTEST).items())))
+        other = json.dumps(fields, indent=4).encode()
+        self.assertEqual(attestation_commitment(ATTEST), attestation_commitment(other))
