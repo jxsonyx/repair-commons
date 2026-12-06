@@ -64,3 +64,9 @@ class ReplayBoundaries(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not enrolled"):
             apply(state, event("publish", 4, issuer="outsider", report=OTHER))
         self.assertNotIn(OTHER, state.reports)
+
+    def test_reject_duplicate_publication(self):
+        state = base()
+        with self.assertRaisesRegex(ValueError, "duplicate report"):
+            apply(state, event("publish", 4, issuer="two", report=D))
+        self.assertEqual(state.reports[D].publisher, "one")
