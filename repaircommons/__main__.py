@@ -3,7 +3,9 @@ import argparse
 import json
 import sys
 from dataclasses import asdict
+from pathlib import Path
 
+from .export import summarize
 from .intake import load_bundle
 
 
@@ -12,9 +14,16 @@ def main(argv=None):
     actions = parser.add_subparsers(dest="action", required=True)
     bundle = actions.add_parser("bundle", help="verify an offline evidence directory")
     bundle.add_argument("directory")
+    replay = actions.add_parser("replay", help="summarize a verified registry export")
+    replay.add_argument("input", type=Path)
     args = parser.parse_args(argv)
     try:
-        print(json.dumps(asdict(load_bundle(args.directory)), sort_keys=True))
+        if args.action == "bundle":
+            result = asdict(load_bundle(args.directory))
+        else:
+            with args.input.open("rb") as stream:
+                result = summarize(stream)
+        print(json.dumps(result, sort_keys=True))
     except (OSError, ValueError, RecursionError) as exc:
         print(f"repaircommons: {exc}", file=sys.stderr)
         return 2
