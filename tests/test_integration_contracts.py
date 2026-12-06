@@ -169,3 +169,10 @@ class IntegrationContracts(unittest.TestCase):
         safe = classify(PermissionError("fixture-private-dir"))
         self.assertEqual(json.loads(safe.json())["code"], "unreadable-input")
         self.assertNotIn("fixture-private-dir", safe.json())
+
+    def test_cli_malformed_event_code(self):
+        with tempfile.TemporaryDirectory() as folder:
+            event_file = Path(folder) / "events.jsonl"
+            event_file.write_bytes(b"not-json")
+            result = run("--json-errors", "replay", event_file)
+            self.assertEqual(json.loads(result.stderr)["code"], "invalid-input")
