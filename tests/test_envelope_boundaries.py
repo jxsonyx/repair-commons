@@ -31,3 +31,6 @@ class EnvelopeBoundaries(unittest.TestCase):
         payload.pop("procedure")
         with self.assertRaisesRegex(ValueError, "five v0 fields"):
             canonical_report(json.dumps(payload).encode())
+
+    def test_preserve_revision(self):
+        self.assertEqual(json.loads(canonical_report(REPORT))["revision"], "rev-1")
