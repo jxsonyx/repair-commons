@@ -72,3 +72,7 @@ class ProjectionFormats(unittest.TestCase):
         state = enrolled()
         with self.assertRaisesRegex(ValueError, "did not advance"):
             apply(state, event("publish", 1, issuer="shop-a", report=A))
+
+    def test_event_zero_digests(self):
+        with self.assertRaisesRegex(ValueError, "nonzero"):
+            apply(enrolled(), event("publish", 2, issuer="shop-a", report="0" * 64))
