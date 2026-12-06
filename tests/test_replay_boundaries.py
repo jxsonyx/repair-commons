@@ -101,3 +101,11 @@ class ReplayBoundaries(unittest.TestCase):
         state = base()
         with self.assertRaisesRegex(ValueError, "not active"):
             apply(state, event("attest", 4, issuer="two", report=OTHER, outcome="refuted", evidence=E))
+
+    def test_preserve_independent_disagreement(self):
+        state = base()
+        apply(state, event("attest", 4, issuer="two", report=D, outcome="reproduced", evidence=E))
+        apply(state, event("attest", 5, issuer="three", report=D, outcome="refuted", evidence=OTHER))
+        summary = report_audit(state, D)
+        self.assertTrue(summary.disputed)
+        self.assertEqual((summary.reproduced, summary.refuted), (1, 1))
