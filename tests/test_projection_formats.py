@@ -116,3 +116,7 @@ class ProjectionFormats(unittest.TestCase):
     def test_diff_cross_report_invalid(self):
         with self.assertRaisesRegex(ValueError, "reports differ"):
             compare(VerifiedBundle(A, (C,)), VerifiedBundle(B, (C,)))
+
+    def test_diff_empty_transitions(self):
+        delta = compare(VerifiedBundle(A, ()), VerifiedBundle(A, (B,)))
+        self.assertEqual((delta.removed, delta.retained, delta.added), ((), (), (B,)))
