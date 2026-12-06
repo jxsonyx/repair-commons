@@ -42,3 +42,10 @@ class ProjectionFormats(unittest.TestCase):
         apply(state, event("issuer", 3, issuer="shop-a", active=True))
         apply(state, event("publish", 4, issuer="shop-a", report=A))
         self.assertEqual(state.reports[A].publisher, "shop-a")
+
+    def test_issuer_inactive_witness(self):
+        state = enrolled()
+        apply(state, event("publish", 2, issuer="shop-a", report=A))
+        apply(state, event("issuer", 3, issuer="shop-b", active=False))
+        with self.assertRaisesRegex(ValueError, "not enrolled"):
+            apply(state, event("attest", 4, issuer="shop-b", report=A, evidence=B, outcome="refuted"))
