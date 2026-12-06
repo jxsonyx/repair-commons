@@ -58,3 +58,9 @@ class ReplayBoundaries(unittest.TestCase):
         invalid = event("issuer", 0, issuer="one", active=True, internal_id="x")
         with self.assertRaisesRegex(ValueError, "invalid fields"):
             apply(Projection(), invalid)
+
+    def test_reject_unenrolled_publishers(self):
+        state = base()
+        with self.assertRaisesRegex(ValueError, "not enrolled"):
+            apply(state, event("publish", 4, issuer="outsider", report=OTHER))
+        self.assertNotIn(OTHER, state.reports)
