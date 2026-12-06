@@ -30,3 +30,9 @@ class ReplayBoundaries(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "did not advance"):
             apply(state, event("issuer", 1, issuer="four", active=True))
         self.assertNotIn("four", state.issuers)
+
+    def test_permit_ledger_transition(self):
+        state = base()
+        newer = dict(event("issuer", 0, issuer="four", active=True), ledger=21)
+        apply(state, newer)
+        self.assertEqual(state.last, (21, 0))
