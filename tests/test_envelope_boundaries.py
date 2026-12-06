@@ -123,3 +123,10 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_bundle_order_free(self):
         other = edit(ATTEST, observation="fictional-observation-b")
         self.assertEqual(verify_bundle(REPORT, [ATTEST, other]), verify_bundle(REPORT, [other, ATTEST]))
+
+    def test_bundle_unused_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "report.json").write_bytes(REPORT)
+            (root / "unrelated.txt").write_text("do not process")
+            self.assertEqual(load_bundle(root), verify_bundle(REPORT, []))
