@@ -76,3 +76,11 @@ class ProjectionFormats(unittest.TestCase):
     def test_event_zero_digests(self):
         with self.assertRaisesRegex(ValueError, "nonzero"):
             apply(enrolled(), event("publish", 2, issuer="shop-a", report="0" * 64))
+
+    def test_event_cross_report_witness(self):
+        state = enrolled()
+        apply(state, event("publish", 2, issuer="shop-a", report=A))
+        apply(state, event("publish", 3, issuer="shop-a", report=B))
+        apply(state, event("attest", 4, issuer="shop-b", report=A, evidence=C, outcome="refuted"))
+        apply(state, event("attest", 5, issuer="shop-b", report=B, evidence=C, outcome="inconclusive"))
+        self.assertEqual(len(state.claims), 2)
