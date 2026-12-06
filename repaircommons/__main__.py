@@ -7,10 +7,12 @@ from pathlib import Path
 
 from .export import summarize
 from .intake import load_bundle
+from .problems import classify
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="repaircommons")
+    parser.add_argument("--json-errors", action="store_true", help="emit machine-readable errors")
     actions = parser.add_subparsers(dest="action", required=True)
     bundle = actions.add_parser("bundle", help="verify an offline evidence directory")
     bundle.add_argument("directory")
@@ -25,7 +27,9 @@ def main(argv=None):
                 result = summarize(stream)
         print(json.dumps(result, sort_keys=True))
     except (OSError, ValueError, RecursionError) as exc:
-        print(f"repaircommons: {exc}", file=sys.stderr)
+        problem = classify(exc)
+        print(problem.json() if args.json_errors else f"repaircommons: {problem.message}",
+              file=sys.stderr)
         return 2
     return 0
 
