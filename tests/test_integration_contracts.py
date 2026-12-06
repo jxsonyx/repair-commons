@@ -49,3 +49,9 @@ class IntegrationContracts(unittest.TestCase):
         summary = reconcile(replay(events()), VerifiedBundle(bundle.report, ()))
         self.assertEqual(summary.unavailable, bundle.attestations)
         self.assertFalse(summary.anchored)
+
+    def test_reconcile_unanchored(self):
+        bundle = load_bundle(DEMO)
+        new_proof = "f" * 64
+        summary = reconcile(replay(events()), VerifiedBundle(bundle.report, (*bundle.attestations, new_proof)))
+        self.assertEqual(summary.unanchored, (new_proof,))
