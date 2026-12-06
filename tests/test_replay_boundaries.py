@@ -120,3 +120,10 @@ class ReplayBoundaries(unittest.TestCase):
     def test_audit_unknown_report(self):
         self.assertIsNone(report_audit(base(), OTHER))
         self.assertEqual(report_audit(base(), D).reproduced, 0)
+
+    def test_audit_publisher_status_independently(self):
+        state = base()
+        apply(state, event("issuer", 4, issuer="one", active=False))
+        summary = report_audit(state, D)
+        self.assertFalse(summary.withdrawn)
+        self.assertFalse(summary.issuer_active)
