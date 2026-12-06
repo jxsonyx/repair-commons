@@ -127,3 +127,7 @@ class ReplayBoundaries(unittest.TestCase):
         summary = report_audit(state, D)
         self.assertFalse(summary.withdrawn)
         self.assertFalse(summary.issuer_active)
+
+    def test_reject_line_beyond_budget(self):
+        with self.assertRaisesRegex(ValueError, "exceeds limit"):
+            list(read_events(io.BytesIO(b" " * 4097)))
