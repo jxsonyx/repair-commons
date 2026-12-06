@@ -1,0 +1,7 @@
+{
+  "schema": "repair-commons/report-v0",
+  "model": "demo-laptop-42",
+  "revision": "rev-1",
+  "symptom": "intermittent-startup",
+  "procedure": "fictional-demo-a"
+}
