@@ -33,3 +33,12 @@ class ProjectionFormats(unittest.TestCase):
         apply(state, event("publish", 2, issuer="shop-a", report=A))
         apply(state, dict(event("withdraw", 0, issuer="shop-a", report=A), ledger=42))
         self.assertEqual(state.reports[A].ledger, 20)
+
+    def test_issuer_reactivation(self):
+        state = enrolled()
+        apply(state, event("issuer", 2, issuer="shop-a", active=False))
+        with self.assertRaisesRegex(ValueError, "not enrolled"):
+            apply(state, event("publish", 3, issuer="shop-a", report=A))
+        apply(state, event("issuer", 3, issuer="shop-a", active=True))
+        apply(state, event("publish", 4, issuer="shop-a", report=A))
+        self.assertEqual(state.reports[A].publisher, "shop-a")
