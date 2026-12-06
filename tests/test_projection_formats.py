@@ -112,3 +112,7 @@ class ProjectionFormats(unittest.TestCase):
         raw = F.read_bytes()
         other = raw.replace(b"rev-1", b"rev-3")
         self.assertEqual(search([raw, other]), search([other, raw]))
+
+    def test_diff_cross_report_invalid(self):
+        with self.assertRaisesRegex(ValueError, "reports differ"):
+            compare(VerifiedBundle(A, (C,)), VerifiedBundle(B, (C,)))
