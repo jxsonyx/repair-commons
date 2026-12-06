@@ -48,3 +48,7 @@ class EnvelopeBoundaries(unittest.TestCase):
     def test_reject_report_array(self):
         with self.assertRaises(ValueError):
             canonical_report(b"[" + REPORT + b"]")
+
+    def test_exact_byte_budget(self):
+        at_limit = REPORT + b" " * (4096 - len(REPORT))
+        self.assertEqual(commitment(at_limit), commitment(REPORT))
