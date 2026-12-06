@@ -10,6 +10,7 @@ fn rejects_unsigned_publish() {
     let client = RegistryClient::new(&env, &env.register(Registry, (&operator,)));
     let publisher = Address::generate(&env);
     client.mock_all_auths().set_issuer(&publisher, &true);
+    env.set_auths(&[]);
     let digest = BytesN::from_array(&env, &[1; 32]);
     assert!(client.try_publish(&publisher, &digest).is_err());
     assert!(client.report(&digest).is_none());
