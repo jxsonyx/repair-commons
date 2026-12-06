@@ -59,3 +59,7 @@ class ProjectionFormats(unittest.TestCase):
         data.pop("ledger")
         with self.assertRaisesRegex(ValueError, "position"):
             apply(Projection(), data)
+
+    def test_cursor_negative(self):
+        with self.assertRaisesRegex(ValueError, "position"):
+            apply(Projection(), event("issuer", -1, issuer="shop-a", active=True))
