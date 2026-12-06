@@ -40,3 +40,7 @@ class EnvelopeBoundaries(unittest.TestCase):
         self.assertNotIn(b" ", clean)
         self.assertNotIn(b"\n", clean)
         self.assertEqual(clean, canonical_report(clean))
+
+    def test_report_utf8_errors(self):
+        with self.assertRaises(UnicodeDecodeError):
+            canonical_report(REPORT.replace(b"rev-1", b"\xff"))
