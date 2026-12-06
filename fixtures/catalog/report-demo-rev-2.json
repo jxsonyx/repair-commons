@@ -1,0 +1,7 @@
+{
+  "schema": "repair-commons/report-v0",
+  "model": "demo-laptop-42",
+  "revision": "rev-2",
+  "symptom": "no-external-display",
+  "procedure": "fictional-demo-a"
+}
