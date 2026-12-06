@@ -136,3 +136,9 @@ class EnvelopeBoundaries(unittest.TestCase):
             Path(folder, "attestation-one.json").write_bytes(ATTEST)
             with self.assertRaisesRegex(ValueError, "regular report"):
                 load_bundle(folder)
+
+    def test_bundle_report_directory(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "report.json").mkdir()
+            with self.assertRaisesRegex(ValueError, "regular report"):
+                load_bundle(folder)
