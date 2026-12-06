@@ -135,3 +135,7 @@ class IntegrationContracts(unittest.TestCase):
             (root / "report-z.json").write_bytes(b"2")
             (root / "report-a.json").write_bytes(b"1")
             self.assertEqual(read_catalog(root), (b"1", b"2"))
+
+    def test_catalog_dir_required(self):
+        with self.assertRaisesRegex(ValueError, "catalog directory"):
+            read_catalog(DEMO / "report.json")
